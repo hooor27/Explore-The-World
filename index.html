@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore The World</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Explore The World ✈</div>
+
+    <nav>
+        <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+        <a href="#destinations" data-ar="الوجهات" data-en="Destinations">الوجهات</a>
+        <a href="#about" data-ar="من نحن" data-en="About">من نحن</a>
+        <a href="#contact" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a>
+    </nav>
+
+    <button id="languageBtn">English</button>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1 data-ar="اكتشفي العالم معنا" data-en="Discover The World With Us">
+            اكتشفي العالم معنا
+        </h1>
+
+        <p data-ar="رحلتك القادمة تبدأ من هنا، اكتشفي أجمل الأماكن حول العالم"
+           data-en="Your next journey starts here. Discover beautiful places around the world">
+            رحلتك القادمة تبدأ من هنا، اكتشفي أجمل الأماكن حول العالم
+        </p>
+
+        <button onclick="showDestinations()"
+        data-ar="اكتشفي الوجهات" data-en="Explore Destinations">
+            اكتشفي الوجهات
+        </button>
+    </div>
+</section>
+
+<section class="destinations" id="destinations">
+
+    <h2 data-ar="وجهات تستحق الزيارة" data-en="Destinations Worth Visiting">
+        وجهات تستحق الزيارة
+    </h2>
+
+    <p class="section-description"
+       data-ar="اختاري وجهتك المفضلة وابدئي مغامرتك"
+       data-en="Choose your favorite destination and start your adventure">
+        اختاري وجهتك المفضلة وابدئي مغامرتك
+    </p>
+
+    <div class="destination-cards">
+
+        <div class="card" onclick="openDestination('turkey')">
+            <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=800" alt="Turkey">
+            <h3>🇹🇷 Turkey</h3>
+            <p data-ar="اكتشفي جمال إسطنبول" data-en="Discover beautiful Istanbul">اكتشفي جمال إسطنبول</p>
+        </div>
+
+        <div class="card" onclick="openDestination('paris')">
+            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800" alt="Paris">
+            <h3>🇫🇷 Paris</h3>
+            <p data-ar="مدينة الحب والجمال" data-en="The city of love and beauty">مدينة الحب والجمال</p>
+        </div>
+
+        <div class="card" onclick="openDestination('japan')">
+            <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=800" alt="Japan">
+            <h3>🇯🇵 Japan</h3>
+            <p data-ar="اكتشفي سحر اليابان" data-en="Discover the magic of Japan">اكتشفي سحر اليابان</p>
+        </div>
+
+        <div class="card" onclick="openDestination('saudi')">
+            <img src="https://images.unsplash.com/photo-1533158326339-7f3cf2404354?w=800" alt="AlUla">
+            <h3>🇸🇦 Saudi Arabia</h3>
+            <p data-ar="جمال الطبيعة السعودية" data-en="The beauty of Saudi nature">جمال الطبيعة السعودية</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="gallery" class="gallery-section">
+    <h2 id="galleryTitle">اكتشفي وجهتك</h2>
+    <p id="galleryDescription">اختاري إحدى الوجهات لمشاهدة صورها</p>
+
+    <div class="gallery-container">
+        <button class="gallery-arrow" onclick="previousImage()">❮</button>
+
+        <img id="galleryImage"
+        src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=1200"
+        alt="Destination">
+
+        <button class="gallery-arrow" onclick="nextImage()">❯</button>
+    </div>
+
+    <div class="gallery-dots" id="galleryDots"></div>
+</section>
+
+<section class="about" id="about">
+    <h2 data-ar="عن Explore The World"
+        data-en="About Explore The World">عن Explore The World</h2>
+
+    <p data-ar="موقع سياحي يساعدك على اكتشاف أجمل الوجهات حول العالم والتعرف على الأماكن السياحية بطريقة ممتعة وسهلة."
+       data-en="A tourism website that helps you discover beautiful destinations around the world in an easy and enjoyable way.">
+       موقع سياحي يساعدك على اكتشاف أجمل الوجهات حول العالم والتعرف على الأماكن السياحية بطريقة ممتعة وسهلة.
+    </p>
+</section>
+
+<section class="contact" id="contact">
+    <h2 data-ar="تواصلي معنا" data-en="Contact Us">تواصلي معنا</h2>
+
+    <form onsubmit="sendMessage(event)">
+        <input type="text" id="name" placeholder="الاسم" required>
+        <input type="email" id="email" placeholder="البريد الإلكتروني" required>
+        <textarea id="message" placeholder="اكتبي رسالتك هنا" required></textarea>
+        <button type="submit" data-ar="إرسال" data-en="Send">إرسال</button>
+    </form>
+    <p id="formMessage"></p>
+</section>
+<section id="plan-trip" class="plan-trip">
+    <h2>خططي رحلتي ✈️</h2>
+    <p>خططي لرحلتك القادمة بسهولة!</p>
+
+    <form id="tripForm">
+        <label>اختاري الوجهة</label>
+        <select id="destination" required>
+            <option value="">اختاري وجهتك</option>
+            <option value="العلا">العلا</option>
+            <option value="تركيا">تركيا</option>
+            <option value="فرنسا">فرنسا</option>
+            <option value="اليابان">اليابان</option>
+        </select>
+
+        <label>تاريخ السفر</label>
+        <input type="date" id="startDate" required>
+
+        <label>تاريخ العودة</label>
+        <input type="date" id="endDate" required>
+
+        <label>عدد المسافرين</label>
+        <input type="number" id="travelers" min="1" value="1" required>
+
+        <label>الميزانية (بالريال السعودي)</label>
+        <input type="number" id="budget" min="1" placeholder="مثلاً 5000" required>
+
+        <label>نوع الرحلة</label>
+        <select id="tripType">
+            <option>استرخاء</option>
+            <option>مغامرات</option>
+            <option>تسوق</option>
+            <option>معالم سياحية</option>
+        </select>
+
+        <button type="submit">أنشئي خطتي 💗</button>
+    </form>
+
+    <div id="tripResult"></div>
+</section>
+<footer>
+    <p>© 2026 Explore The World | All Rights Reserved</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
